@@ -1,0 +1,35 @@
+/* css/alive.css — «живые» мелочи. Подключается в header.php после nav.css. */
+
+/* мигающий курсор в бейдже и в окне с кодом */
+@keyframes cy-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.cy-eyebrow::after { content: "_"; margin-left: .15em; color: var(--t-brand); animation: cy-blink 1.1s steps(1) infinite; }
+.cy-editor pre::after { content: "▌"; color: var(--t-brand); animation: cy-blink 1.1s steps(1) infinite; }
+
+/* плавное появление секций (классы ставит js/alive.js) */
+.cy-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.cy-reveal.is-in { opacity: 1; transform: none; }
+
+/* лёгкий отклик кнопок */
+.cy-btn { transition: transform .15s ease; }
+.cy-btn:hover { transform: translateY(-1px); }
+
+/* холст с пикселями: приклеен к низу окна, под содержимым, мышь не перехватывает */
+.cy-pixels {
+  position: fixed; left: 0; right: 0; bottom: 0; width: 100%;
+  pointer-events: none; z-index: 0; opacity: .6;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+          mask-image: linear-gradient(to top, #000 35%, transparent);
+}
+.site-main, footer { position: relative; z-index: 1; }
+
+/* на страницах с холстом карточки чуть прозрачнее — пиксели мерцают сквозь них.
+   Не нравится — удали это правило, фон останется виден по краям и в пустых местах. */
+body:has(#cy-pixels) .cy-card {
+  background: color-mix(in srgb, var(--t-surface) 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-eyebrow::after, .cy-editor pre::after { animation: none; }
+  .cy-reveal { opacity: 1; transform: none; transition: none; }
+  .cy-btn { transition: none; }
+}

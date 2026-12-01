@@ -1,0 +1,39 @@
+/* css/leaderboard.css — рейтинг. Опирается на pf-*, lc-* и admin.css (ad-table-card). */
+.lb { max-width: 900px; margin-inline: auto; display: grid; gap: 1.1rem; padding-top: .5rem; }
+.lb-tabs { margin: 0; }
+.lb-empty { text-align: center; padding: 2.5rem 1rem; }
+
+.lb-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.lb-pod { display: grid; justify-items: center; gap: .35rem; padding: 1.2rem .8rem; text-decoration: none; color: var(--t-text); position: relative; text-align: center; }
+.lb-pod:hover { border-color: var(--t-border-strong); color: var(--t-text); }
+.lb-pod__place { position: absolute; top: .6rem; left: .8rem; font-weight: 800; font-size: 1.3rem; }
+.lb-pod__name { font-size: 1.1rem; word-break: break-all; }
+.lb-pod--gold   { border-color: color-mix(in srgb, var(--t-yellow) 60%, var(--t-border-subtle)); background: color-mix(in srgb, var(--t-yellow) 7%, var(--t-surface)); }
+.lb-pod--gold .lb-pod__place   { color: var(--t-yellow); }
+.lb-pod--silver { border-color: color-mix(in srgb, var(--t-text-muted) 55%, var(--t-border-subtle)); }
+.lb-pod--silver .lb-pod__place { color: var(--t-text-muted); }
+.lb-pod--bronze { border-color: color-mix(in srgb, var(--t-orange) 50%, var(--t-border-subtle)); }
+.lb-pod--bronze .lb-pod__place { color: var(--t-orange); }
+
+.lb-ava { width: 2rem; height: 2rem; flex: none; font-size: .9rem; }
+.lb-ava--big { width: 4.2rem; height: 4.2rem; font-size: 1.8rem; box-shadow: 0 0 0 3px var(--t-bg), 0 0 0 5px var(--t-border-strong); margin: .3rem 0; }
+.lb-ava .av-emoji, .lb-ava--big .av-emoji { font-size: 1.1em; }
+
+.lb-table .lb-c-place { width: 3.5rem; text-align: center; }
+.lb-table .lb-c-num { width: 6rem; text-align: right; }
+.lb-table th.lb-c-num { text-align: right; }
+.lb-place { display: inline-block; min-width: 1.8rem; font-weight: 700; color: var(--t-text-muted); }
+.lb-place--gold { color: var(--t-yellow); } .lb-place--silver { color: var(--t-text); } .lb-place--bronze { color: var(--t-orange); }
+.lb-user { display: flex; align-items: center; gap: .7rem; color: var(--t-text); text-decoration: none; font-weight: 500; }
+.lb-user:hover { color: var(--t-brand); }
+.lb-table tr.is-me { background: color-mix(in srgb, var(--t-brand) 12%, transparent) !important; }
+.lb-mine { display: flex; align-items: center; gap: .8rem; }
+.lb-mine .pf-muted { margin-left: auto; }
+.lb-note { font-size: .82rem; margin: 0; }
+
+@media (max-width: 640px) { .lb-podium { grid-template-columns: 1fr; } .lb-pod { grid-template-columns: auto 1fr; justify-items: start; text-align: left; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lb-pod { animation: cy-pop .45s ease backwards; animation-delay: calc(var(--i) * 90ms + .1s); transition: transform .2s ease, border-color .2s ease; }
+  .lb-pod:hover { transform: translateY(-4px); }
+  html.no-intro .lb-pod { animation: none !important; }
+}

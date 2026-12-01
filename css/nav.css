@@ -1,0 +1,100 @@
+/* css/nav.css — шапка в стиле GitHub + страницы входа/регистрации.
+   Подключается в header.php ПОСЛЕ style.css. Использует переменные --t-* из theme.css. */
+
+.gh-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--t-hdr-surface);
+  border-bottom: 1px solid var(--t-border-strong);
+  color: var(--t-hdr-text);
+  transition: transform .25s ease;
+}
+.gh-header--hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .gh-header { transition: none; } }
+.gh-header__inner {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: .5rem 1.25rem; min-height: 64px; padding-block: .6rem;
+}
+.gh-brand {
+  display: inline-flex; align-items: center; gap: .55rem;
+  color: var(--t-hdr-brand); font-weight: 700; font-size: 1.15rem; text-decoration: none;
+}
+.gh-brand:hover { color: var(--t-field-crest); }
+.gh-logo {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: .5rem; background: var(--t-hdr-ink); color: var(--t-hdr-brand);
+  font: 700 .8rem/1 var(--font-mono, monospace);
+}
+.gh-nav { display: flex; align-items: center; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.gh-nav a {
+  display: block; padding: .45rem .75rem; border-radius: .4rem;
+  color: var(--t-hdr-text-2); text-decoration: none; font-weight: 500;
+}
+.gh-nav a:hover { background: var(--t-hdr-surface-2); color: var(--t-hdr-text); }
+.gh-nav a[aria-current="page"] { background: var(--t-hdr-ink); color: var(--t-hdr-brand); }
+
+.gh-actions { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+.gh-link { color: var(--t-hdr-text); text-decoration: none; font-weight: 500; padding: .45rem .6rem; border-radius: .4rem; }
+.gh-link:hover { background: var(--t-hdr-surface-2); }
+.gh-btn {
+  display: inline-block; padding: .45rem .95rem; border-radius: .45rem; font-weight: 600;
+  background: var(--t-brand); color: var(--t-brand-ink); text-decoration: none;
+  border: 1px solid transparent;
+}
+.gh-btn:hover { background: var(--t-field-hover); color: var(--t-brand-ink); }
+
+/* меню пользователя (details без JS) */
+.gh-menu { position: relative; }
+.gh-menu > summary { list-style: none; cursor: pointer; }
+.gh-menu > summary::-webkit-details-marker { display: none; }
+.gh-avatar {
+  display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  background: var(--t-brand); color: var(--t-brand-ink); font-weight: 700;
+}
+.gh-menu[open] .gh-avatar { outline: 2px solid var(--t-field-crest); }
+.gh-dropdown {
+  position: absolute; right: 0; top: calc(100% + .5rem); min-width: 13rem; padding: .4rem;
+  background: var(--t-surface); border: 1px solid var(--t-border-strong);
+  border-radius: .6rem; box-shadow: 0 8px 24px #0006;
+}
+.gh-dropdown__head { padding: .5rem .65rem; color: var(--t-text-muted); font-size: .85rem; border-bottom: 1px solid var(--t-border-subtle); margin-bottom: .3rem; }
+.gh-dropdown__head b { color: var(--t-text); }
+.gh-dropdown a, .gh-dropdown button {
+  display: block; width: 100%; text-align: left; padding: .45rem .65rem; border: 0; border-radius: .4rem;
+  background: none; color: var(--t-text); font: inherit; text-decoration: none; cursor: pointer;
+}
+.gh-dropdown a:hover, .gh-dropdown button:hover { background: var(--t-surface-2); }
+.gh-dropdown__sep { margin: .3rem 0; border: 0; border-top: 1px solid var(--t-border-subtle); opacity: 1; }
+.gh-dropdown form { margin: 0; }
+
+@media (max-width: 720px) {
+  .gh-nav { order: 3; width: 100%; }
+}
+
+/* страницы входа и регистрации */
+.auth-box { max-width: 26rem; margin: 2.5rem auto; }
+.auth-box .cy-card h3 { margin-top: 0; }
+.auth-box .cy-field { margin-bottom: 1rem; }
+.auth-box .cy-input { width: 100%; }
+.auth-alt { margin-top: 1rem; color: var(--t-text-muted); }
+
+/* ссылки-задания внутри карточки темы */
+.cy-track li > a {
+  display: flex; justify-content: space-between; gap: 1rem; width: 100%;
+  color: inherit; text-decoration: none;
+}
+.cy-track li > a:hover span:first-child { color: var(--t-brand); }
+
+/* кнопка смены темы */
+.gh-icon {
+  display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0;
+  border: 1px solid var(--t-border-strong); border-radius: .45rem;
+  background: none; color: var(--t-hdr-text); cursor: pointer;
+}
+.gh-icon:hover { background: var(--t-hdr-surface-2); }
+
+/* аватарки: фон берётся из --av, внутри буква, эмодзи или фото */
+.gh-avatar, .av { background: var(--av, var(--t-brand)); overflow: hidden; }
+.gh-avatar img, .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; color: var(--t-bg); font-weight: 800; }
+.av-emoji { line-height: 1; font-size: 1.15em; color: initial; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.gh-avatar .av-emoji { font-size: 1.15rem; }

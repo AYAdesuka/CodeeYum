@@ -1,0 +1,30 @@
+/* css/admin.css — админка. Опирается на стили профиля (pf-*, st-*) и списка (lc-*). */
+.ad { max-width: 1040px; margin-inline: auto; display: grid; gap: 1.1rem; padding-top: .5rem; }
+.ad-btn { text-decoration: none; display: inline-block; font-size: .85rem; padding: .35rem .8rem; }
+.ad-btn--danger:hover:not(:disabled) { border-color: var(--t-red); color: var(--t-red); }
+.ad-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ad-tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--t-border-subtle); }
+.ad-tabs a { padding: .55rem .9rem; color: var(--t-text-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.ad-tabs a:hover { color: var(--t-text); }
+.ad-tabs a.is-active { color: var(--t-text); border-bottom-color: var(--t-brand); }
+.ad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.ad-stats .pf-card { display: grid; gap: .1rem; }
+.ad-num { font-size: 2rem; line-height: 1.1; }
+.ad-list { list-style: none; margin: 0; padding: 0; }
+.ad-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--t-border-subtle); }
+.ad-list li:first-child { border-top: 0; }
+.ad-list a { color: var(--t-text); text-decoration: none; font-weight: 500; }
+.ad-list a:hover { color: var(--t-brand); }
+.ad-table-card { padding: 0; overflow-x: auto; }
+.ad-table { border: 0; }
+.ad-table th, .ad-table td { white-space: nowrap; }
+.ad-actions { display: flex; gap: .4rem; justify-content: flex-end; }
+.ad-actions form { margin: 0; }
+.ad-form { display: grid; gap: 1rem; }
+.ad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.ad-grid label, .ad-field { display: grid; gap: .35rem; font-size: .9rem; color: var(--t-text-muted); }
+.ad-code { font-family: var(--font-mono); font-size: .85rem; line-height: 1.5; tab-size: 2; }
+.ad-block[hidden] { display: none; }
+.ad-block { display: grid; gap: .9rem; }
+select.st-input { appearance: auto; }
+@media (max-width: 720px) { .ad-grid { grid-template-columns: 1fr 1fr; } }

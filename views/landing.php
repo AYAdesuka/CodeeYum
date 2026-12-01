@@ -1,129 +1,121 @@
 <?php
-$title = 'Тренажёр PHP/SQL';
+// Главная для гостя — в духе Codewars: крупный заголовок, чередующиеся блоки «текст + картинка», цифры, финальный призыв.
+require_once __DIR__ . '/../includes/users.php';
+
+$title = 'Тренажёр PHP и SQL';
+$wide  = true;
+$css   = ['landing.css'];
+$scripts = ['landing.js'];
+
+// Цифры берём из БД; если БД недоступна — страница всё равно откроется.
+$numTasks = 0; $numUsers = 0;
+try {
+    $numTasks = (int) db()->query("SELECT COUNT(*) FROM tasks WHERE expected_query IS NOT NULL OR tests IS NOT NULL")->fetchColumn();
+    $numUsers = (int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+} catch (Throwable) { /* оставляем нули */ }
+
+$register = e(BASE_URL) . '/register.php';
+$login    = e(BASE_URL) . '/login.php';
+
 require __DIR__ . '/../includes/header.php';
-
-// Временные данные: позже заменить выборкой из БД (таблицы topics / tasks)
-$tracks = [
-  ['cls' => 'sql', 'name' => 'SQL', 'tag' => 'MySQL', 'topics' => [
-    ['SELECT и WHERE', 'легко'], ['Сортировка и LIMIT', 'легко'],
-    ['Агрегаты и GROUP BY', 'средне'], ['JOIN', 'средне'],
-    ['Подзапросы', 'сложно'], ['INSERT / UPDATE / DELETE', 'средне'],
-  ]],
-  ['cls' => 'php', 'name' => 'PHP', 'tag' => 'PHP 8', 'topics' => [
-    ['Переменные и типы', 'легко'], ['Условия и циклы', 'легко'],
-    ['Массивы', 'средне'], ['Функции', 'средне'],
-    ['Формы и $_POST', 'средне'], ['PDO и MySQL', 'сложно'],
-  ]],
-];
-$steps = [
-  ['Выбери тему', 'SQL или PHP, от простого к сложному.'],
-  ['Реши задание', 'Пиши код в браузере и запускай его.'],
-  ['Получи проверку', 'Результат сверяется с эталоном автоматически.'],
-  ['Следи за прогрессом', 'Баллы, история попыток и рейтинг.'],
-];
-$stats = [['30+', 'заданий'], ['2', 'языка'], ['<5 с', 'на проверку'], ['24/7', 'доступ']];
-
-$errors = []; $ok = false;
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $name = trim($_POST['name'] ?? '');
-  if ($name === '') $errors[] = 'Введите имя.';
-  elseif (mb_strlen($name) > 50) $errors[] = 'Имя не длиннее 50 символов.';
-  else $ok = true;
-}
 ?>
 
-<div class="cy-page">
+<div class="lp">
 
-<section class="cy-hero">
-  <div>
-    <span class="cy-eyebrow">&gt; практика, а не теория</span>
-    <h1 class="heading">Учись писать <span class="cy-hl">SQL</span> и <span class="cy-hl">PHP</span> руками</h1>
-    <p class="cy-lead">Решай задания прямо в браузере. Тренажёр сразу проверяет код, показывает ошибки и считает баллы.</p>
-    <div class="cy-row">
-      <a class="cy-btn" href="<?= e(BASE_URL) ?>/tasks.php">Начать решать</a>
-      <a class="cy-btn cy-btn--ghost" href="#tracks">Темы</a>
+  <!-- 1. Hero -->
+  <section class="lp-hero">
+    <p class="lp-eyebrow">SQL · PHP · практика</p>
+    <h1 class="lp-h1">Учись писать код <span>через практику</span></h1>
+    <p class="lp-lead">Решай задания прямо в браузере. Тренажёр сразу проверяет запрос, объясняет ошибку и считает баллы.</p>
+    <div class="lp-cta">
+      <a class="lp-btn lp-btn--primary" href="<?= $register ?>">Начать</a>
+      <a class="lp-btn" href="<?= $login ?>">Войти</a>
     </div>
-  </div>
-  <div class="cy-editor" aria-hidden="true">
-    <div class="cy-editor__bar"><i></i><i></i><i></i><span>task_07.sql</span></div>
-<pre><span class="cy-dim">-- Покажи клиентов с суммой заказов больше 1000</span>
-<span class="cy-kw">SELECT</span> c.name, <span class="cy-fn">SUM</span>(o.total) <span class="cy-kw">AS</span> sum_total
-<span class="cy-kw">FROM</span> customers c
-<span class="cy-kw">JOIN</span> orders o <span class="cy-kw">ON</span> o.customer_id = c.id
-<span class="cy-kw">GROUP BY</span> c.id
-<span class="cy-kw">HAVING</span> sum_total &gt; <span class="cy-st">1000</span>;</pre>
-    <div class="cy-result">
-      <span class="cy-ok">✓ Верно</span> · +10 баллов
-      <table><tr><th>name</th><th>sum_total</th></tr>
-        <tr><td>Иванов</td><td>1450</td></tr>
-        <tr><td>Петрова</td><td>2310</td></tr></table>
+  </section>
+
+  <!-- 2. Пиши код руками -->
+  <section class="lp-row">
+    <div class="lp-text">
+      <h2>Пиши код руками</h2>
+      <p>Никакой теории на полчаса. Читаешь условие, пишешь запрос — и сразу видишь, что получилось. Схема таблиц всегда рядом.</p>
+      <a class="lp-link" href="<?= $register ?>">Попробовать →</a>
     </div>
-  </div>
-</section>
+    <div class="lp-shot" aria-hidden="true">
+      <div class="lp-win"><i></i><i></i><i></i><span>3. JOIN и GROUP BY</span></div>
+      <pre class="lp-code" data-type><span class="c">-- клиенты с суммой заказов больше 1000</span>
+<span class="k">SELECT</span> c.name, <span class="f">SUM</span>(o.total) <span class="k">AS</span> sum_total
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.id
+<span class="k">GROUP BY</span> c.id
+<span class="k">HAVING</span> sum_total &gt; <span class="n">1000</span>;</pre>
+      <div class="lp-bar"><span>Ctrl+Enter — запустить</span><b>Запустить</b><b class="p">Отправить</b></div>
+    </div>
+  </section>
 
-<div class="cy-stats">
-  <?php foreach ($stats as [$num, $label]): ?>
-    <div class="cy-stat"><b><?= e($num) ?></b><span><?= e($label) ?></span></div>
-  <?php endforeach; ?>
-</div>
-
-<section class="cy-section" id="tracks">
-  <h2 class="cy-title">Две ветки обучения</h2>
-  <p class="cy-sub">Начни с любой, уровень сложности отмечен у каждой темы.</p>
-  <div class="cy-grid cy-grid--2">
-    <?php foreach ($tracks as $t): ?>
-      <div class="cy-card cy-hover cy-track cy-track--<?= e($t['cls']) ?>">
-        <h3><?= e($t['name']) ?> <code><?= e($t['tag']) ?></code></h3>
-        <ul>
-          <?php foreach ($t['topics'] as [$topic, $lvl]): ?>
-            <li><span><?= e($topic) ?></span><span class="cy-lvl"><?= e($lvl) ?></span></li>
-          <?php endforeach; ?>
-        </ul>
-        <a class="cy-btn cy-btn--ghost cy-btn--sm" href="<?= e(BASE_URL) ?>/tasks.php?section=<?= e($t['cls']) ?>">Открыть задания</a>
+  <!-- 3. Мгновенная проверка -->
+  <section class="lp-row lp-row--rev">
+    <div class="lp-text">
+      <h2>Мгновенная проверка</h2>
+      <p>Результат твоего запроса сверяется с эталоном. Если что-то не так — тренажёр скажет, что именно: не те столбцы, не то число строк или другие данные.</p>
+    </div>
+    <div class="lp-shot" aria-hidden="true">
+      <div class="lp-win"><i></i><i></i><i></i><span>Результат</span></div>
+      <div class="lp-res">
+        <p class="bad">Неверно. Не то количество строк: у тебя 2, ожидалось 3.</p>
+        <table><tr><th>name</th><th>sum_total</th></tr><tr><td>Иванов</td><td>1450</td></tr><tr><td>Петрова</td><td>2320</td></tr></table>
+        <p class="ok">Верно! +20 баллов</p>
       </div>
-    <?php endforeach; ?>
-  </div>
-</section>
-
-<section class="cy-section">
-  <h2 class="cy-title">Как это работает</h2>
-  <p class="cy-sub">Четыре шага от задания до результата.</p>
-  <div class="cy-grid cy-grid--4">
-    <?php foreach ($steps as $i => [$h, $p]): ?>
-      <div class="cy-card cy-hover cy-step"><div class="n"><?= $i + 1 ?></div><h4><?= e($h) ?></h4><p><?= e($p) ?></p></div>
-    <?php endforeach; ?>
-  </div>
-</section>
-
-<section class="cy-section">
-  <div class="cy-grid cy-grid--2">
-    <div class="cy-card">
-      <h3>Подписаться на новые задания</h3>
-      <?php if ($ok): ?><div class="cy-alert cy-alert--ok">Спасибо, <?= e($name) ?>!</div><?php endif; ?>
-      <?php foreach ($errors as $er): ?><div class="cy-alert cy-alert--err"><?= e($er) ?></div><?php endforeach; ?>
-      <form method="post" action="">
-        <div class="cy-field">
-          <label for="name">Имя</label>
-          <input class="cy-input" id="name" name="name" placeholder="Введите имя" value="<?= e($_POST['name'] ?? '') ?>" required maxlength="50">
-        </div>
-        <div class="cy-row">
-          <button class="cy-btn" type="submit">Отправить</button>
-          <button class="cy-btn cy-btn--ghost" type="reset">Отмена</button>
-        </div>
-      </form>
     </div>
-    <div class="cy-card">
-      <h3>Последние задания</h3>
-      <table class="cy-table">
-        <thead><tr><th>#</th><th>Название</th></tr></thead>
-        <tbody>
-          <tr><td class="font-mono">1</td><td>SELECT: выбрать всех клиентов</td></tr>
-          <tr><td class="font-mono">2</td><td>PHP: сумма элементов массива</td></tr>
-        </tbody>
+  </section>
+
+  <!-- 4. Прогресс -->
+  <section class="lp-row">
+    <div class="lp-text">
+      <h2>Видно, как ты растёшь</h2>
+      <p>Каждое решённое задание приносит баллы. Список показывает, что уже решено, где были попытки и какая доля решений принимается.</p>
+    </div>
+    <div class="lp-shot" aria-hidden="true">
+      <div class="lp-win"><i></i><i></i><i></i><span>Задания</span></div>
+      <table class="lp-list">
+        <tr><td class="ok">✓</td><td>1. SELECT и WHERE</td><td class="e">Легко</td></tr>
+        <tr><td class="ok">✓</td><td>2. Сортировка и LIMIT</td><td class="e">Легко</td></tr>
+        <tr><td class="t">●</td><td>3. JOIN и GROUP BY</td><td class="m">Средне</td></tr>
+        <tr><td></td><td>4. Подзапросы</td><td class="h">Сложно</td></tr>
       </table>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- 5. Цифры -->
+  <section class="lp-stats" data-count>
+    <div><b><?= $numTasks ?: '—' ?></b><span>заданий</span></div>
+    <div><b><?= $numUsers ?: '—' ?></b><span>учеников</span></div>
+    <div><b>2</b><span>языка: SQL и PHP</span></div>
+  </section>
+
+  <!-- 6. Для чего -->
+  <section class="lp-cols">
+    <h2>Для чего это нужно</h2>
+    <div class="lp-grid">
+      <div><h3>Набить руку</h3><p>Синтаксис запоминается, когда его пишешь сам, а не читаешь.</p></div>
+      <div><h3>Закрыть пробелы</h3><p>JOIN, GROUP BY, подзапросы — отрабатывай именно то, что не получается.</p></div>
+      <div><h3>Готовиться к работе</h3><p>SQL и PHP спрашивают на собеседованиях — здесь можно потренироваться.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. Ветки -->
+  <section class="lp-cols" id="tracks">
+    <h2>Две ветки</h2>
+    <div class="lp-grid lp-grid--2">
+      <div class="lp-track"><h3>SQL <code>MySQL</code></h3><p>SELECT, сортировка, агрегаты, JOIN, подзапросы.</p><a class="lp-link" href="<?= $register ?>">Решать →</a></div>
+      <div class="lp-track"><h3>PHP <code>PHP 8</code></h3><p>Пишешь функцию — тренажёр запускает её на тестах и показывает, где она ошибается.</p><a class="lp-link" href="<?= $register ?>">Решать →</a></div>
+    </div>
+  </section>
+
+  <!-- 8. Финальный призыв -->
+  <section class="lp-final">
+    <h2>Готов написать первый запрос?</h2>
+    <a class="lp-btn lp-btn--primary" href="<?= $register ?>">Создать аккаунт</a>
+  </section>
 
 </div>
 

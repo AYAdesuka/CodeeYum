@@ -1,0 +1,99 @@
+/* css/motion.css — анимации интерфейса по всему сайту. Подключается в header.php.
+   Всё внутри prefers-reduced-motion: no-preference: у кого в системе отключены анимации, их не будет. */
+
+@keyframes cy-in   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cy-pop  { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes cy-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cy-shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
+@keyframes cy-check { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- общее ---------- */
+  .site-main { animation: cy-in .45s ease backwards; }
+  a, button, summary { transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .2s ease, filter .15s ease; }
+  button:active:not(:disabled), .lc-btn:active { transform: scale(.97); }
+
+  /* плавная смена темы: класс .theme-anim на <html> ставит header.php на полсекунды */
+  html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, box-shadow .4s ease !important;
+  }
+
+  /* ---------- шапка и меню ---------- */
+  .gh-logo { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .gh-brand:hover .gh-logo { transform: rotate(-8deg) scale(1.1); }
+  .gh-avatar { transition: transform .2s cubic-bezier(.3,1.6,.5,1), outline-color .2s; }
+  .gh-avatar:hover { transform: scale(1.08); }
+  .gh-icon:hover { transform: rotate(20deg); }
+  .gh-nav a { transition: background-color .2s ease, color .2s ease; }
+
+  .gh-menu[open] .gh-dropdown { transform-origin: top right; animation: cy-pop .18s ease-out; }
+  .gh-menu[open] .gh-dropdown > * { animation: cy-in .25s ease backwards; }
+  .gh-menu[open] .gh-dropdown > :nth-child(2) { animation-delay: .03s; }
+  .gh-menu[open] .gh-dropdown > :nth-child(3) { animation-delay: .06s; }
+  .gh-menu[open] .gh-dropdown > :nth-child(4) { animation-delay: .09s; }
+  .gh-menu[open] .gh-dropdown > :nth-child(5) { animation-delay: .12s; }
+  .gh-dropdown a:hover, .gh-dropdown button:hover { padding-left: .85rem; }
+  .gh-dropdown a, .gh-dropdown button { transition: background-color .15s ease, padding-left .15s ease; }
+
+  /* ---------- список заданий ---------- */
+  .lc-problems tbody tr { animation: cy-in .4s ease backwards; transition: background-color .15s ease; }
+  .lc-problems tbody tr:nth-child(1) { animation-delay: .05s; } .lc-problems tbody tr:nth-child(2) { animation-delay: .10s; }
+  .lc-problems tbody tr:nth-child(3) { animation-delay: .15s; } .lc-problems tbody tr:nth-child(4) { animation-delay: .20s; }
+  .lc-problems tbody tr:nth-child(5) { animation-delay: .25s; } .lc-problems tbody tr:nth-child(6) { animation-delay: .30s; }
+  .lc-problems tbody tr:nth-child(n+7) { animation-delay: .35s; }
+  .lc-problems td a::after { content: ' →'; display: inline-block; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; color: var(--t-brand); }
+  .lc-problems td a:hover::after { opacity: 1; transform: none; }
+  .lc-ico--ok { display: inline-block; animation: cy-check .5s ease backwards .4s; }
+  .lc-tabs > *, .lc-tabs--links a { transition: color .2s ease, border-color .2s ease; }
+  .lc-tabs--links a:hover { color: var(--t-text); }
+
+  .lc-card { animation: cy-pop .5s ease backwards .1s; }
+  .lc-bar-track i { transform-origin: left; animation: cy-grow .9s cubic-bezier(.2,.7,.2,1) backwards .4s; }
+  .lc-big { animation: cy-pop .5s cubic-bezier(.3,1.5,.5,1) backwards .25s; }
+
+  /* ---------- страница задачи ---------- */
+  .lc-desc { animation: cy-in .45s ease backwards; }
+  .lc-work { animation: cy-in .45s ease backwards .08s; }
+  .lc-btn { transition: background-color .15s ease, border-color .15s ease, transform .1s ease, box-shadow .2s ease, filter .15s ease; }
+  .lc-btn:hover { transform: translateY(-1px); }
+  .lc-btn--primary:hover { box-shadow: 0 6px 18px color-mix(in srgb, var(--t-brand) 35%, transparent); }
+  .lc-code { transition: box-shadow .2s ease; }
+  .lc-schema { transition: transform .2s ease, background-color .2s ease; }
+  .lc-schema:hover { transform: translateX(3px); }
+
+  .lc-status { animation: cy-pop .35s ease backwards; }
+  .lc-status--bad { animation: cy-shake .45s ease, cy-pop .35s ease backwards; }
+  .lc-status--ok  { animation: cy-pop .5s cubic-bezier(.3,1.5,.5,1) backwards; }
+  .lc-table tbody tr { animation: cy-in .3s ease backwards; }
+  .lc-table tbody tr:nth-child(1) { animation-delay: .10s; } .lc-table tbody tr:nth-child(2) { animation-delay: .17s; }
+  .lc-table tbody tr:nth-child(3) { animation-delay: .24s; } .lc-table tbody tr:nth-child(4) { animation-delay: .31s; }
+  .lc-table tbody tr:nth-child(5) { animation-delay: .38s; } .lc-table tbody tr:nth-child(n+6) { animation-delay: .45s; }
+  .lc-pass, .lc-fail { display: inline-block; animation: cy-check .4s ease backwards .3s; }
+  .lc-chip--ok { animation: cy-pop .4s cubic-bezier(.3,1.5,.5,1) backwards .3s; }
+
+  /* ---------- вход / регистрация ---------- */
+  .auth-box .cy-card { animation: cy-pop .45s ease backwards; }
+  .auth-box .cy-field { animation: cy-in .4s ease backwards; }
+  .auth-box .cy-field:nth-of-type(1) { animation-delay: .08s; } .auth-box .cy-field:nth-of-type(2) { animation-delay: .14s; }
+  .auth-box .cy-field:nth-of-type(3) { animation-delay: .20s; } .auth-box .cy-field:nth-of-type(4) { animation-delay: .26s; }
+  .cy-alert--err { animation: cy-shake .45s ease; }
+  .captcha-img { animation: cy-pop .35s ease backwards; }
+  .captcha-reload:hover { transform: rotate(180deg); }
+  .captcha-reload { transition: transform .35s ease, border-color .15s ease; }
+
+  /* ---------- футер ---------- */
+  .site-footer a { transition: color .15s ease, transform .15s ease; }
+  .site-footer a:hover { transform: translateY(-1px); }
+}
+
+/* ======= «заставочные» анимации появления — только при первом заходе за сессию =======
+   Класс no-intro на <html> ставит маленький скрипт в <head> (header.php), если в этой сессии страница уже открывалась.
+   Анимации откликов (сообщения, таблица результата, меню) под него не попадают. */
+html.no-intro .site-main, html.no-intro .lc-desc, html.no-intro .lc-work, html.no-intro .lc-card, html.no-intro .lc-big,
+html.no-intro .lc-problems tbody tr, html.no-intro .lc-bar-track i, html.no-intro .lc-ico--ok, html.no-intro .lc-chip--ok,
+html.no-intro .auth-box .cy-card, html.no-intro .auth-box .cy-field,
+html.no-intro .pf-avatar, html.no-intro .pf-name, html.no-intro .pf-since, html.no-intro .pf-btn, html.no-intro .pf-facts, html.no-intro .pf-card,
+html.no-intro .pf-hm-grid .hm, html.no-intro .pf-badge, html.no-intro .pf-badge__ico, html.no-intro .pf-feed li,
+html.no-intro .lp-hero, html.no-intro .lp-hero > * { animation: none !important; }
+html.no-intro .lp-hero > * { opacity: 1; transform: none; }   /* без анимации они иначе остались бы скрытыми (стартовое состояние) */

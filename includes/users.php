@@ -48,3 +48,11 @@ function attempt_login(string $login, string $password): ?array
     }
     return $user;
 }
+
+/** Создаёт пользователя, возвращает его id. Бросает PDOException при дубликате логина. */
+function create_user(string $login, string $password): int
+{
+    db()->prepare('INSERT INTO users (login, password_hash) VALUES (:l, :h)')
+        ->execute([':l' => $login, ':h' => password_hash($password, PASSWORD_DEFAULT)]);
+    return (int) db()->lastInsertId();
+}

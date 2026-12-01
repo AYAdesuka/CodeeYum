@@ -1,0 +1,44 @@
+/* css/tokyo-night.css — вторая тема. Подключается ПОСЛЕ theme.css.
+   Включается атрибутом <html data-theme="tokyo-night">; gruvbox остаётся по умолчанию.
+   html[...] сильнее :root из theme.css, поэтому порядок правил внутри файлов не важен. */
+html[data-theme="tokyo-night"] {
+  --t-bg-deep: #13141c;
+  --t-bg: #1a1b26;
+  --t-surface: #1f2230;
+  --t-surface-2: #24283b;
+  --t-border-subtle: #24283b;
+  --t-border-strong: #414868;
+  --t-text: #c0caf5;
+  --t-text-secondary: #a9b1d6;
+  --t-text-muted: #8b93b8;
+  --t-brand: #9ece6a;
+  --t-brand-soft: #9ece6a1f;
+  --t-brand-ink: #0c0e10;
+  --t-elevation: 0 0 0 1px oklch(100% 0 0 / .07);
+  --t-elevation-hover: 0 0 0 1px oklch(100% 0 0 / .13);
+  --t-img-outline: #ffffff1a;
+  --t-scroll-thumb: #ffffff24;
+  --t-selection: #292e42;
+  --t-field-bg: #0e0e14;
+  --t-field-dim: #39482e;
+  --t-field-mid: #678549;
+  --t-field-lit: #9ece6a;
+  --t-field-hover: #bbdd97;
+  --t-field-crest: #daecc6;
+  --t-hdr-text: #ced8ff;
+  --t-hdr-text-2: #b7bfea;
+  --t-hdr-brand: #acdc7e;
+  --t-hdr-ink: #1a1c24;
+  --t-hdr-surface-2: #32364f;
+  --t-hdr-surface: #2d3044;
+
+  /* акценты для alert/badge — стандартные цвета палитры Tokyo Night (их не было в твоём блоке) */
+  --t-red: #f7768e;
+  --t-orange: #ff9e64;
+  --t-yellow: #e0af68;
+  --t-green: #9ece6a;
+  --t-aqua: #73daca;
+  --t-purple: #bb9af7;
+
+  color-scheme: dark;
+}
