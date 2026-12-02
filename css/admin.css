@@ -28,3 +28,11 @@
 .ad-block { display: grid; gap: .9rem; }
 select.st-input { appearance: auto; }
 @media (max-width: 720px) { .ad-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Кабинет преподавателя */
+.tc-attempt { display: grid; gap: .6rem; margin-bottom: .8rem; }
+.tc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.tc-time { margin-left: auto; font-size: .85rem; }
+.tc-bad { color: var(--t-red); }
+.tc-code { margin: 0; padding: .75rem .9rem; background: var(--t-bg); border: 1px solid var(--t-border-subtle); border-radius: 8px; overflow: auto; max-height: 20rem; font-size: .88rem; }
+.ad-select { background: var(--t-surface); color: var(--t-text); border: 1px solid var(--t-border-subtle); border-radius: 8px; padding: .3rem .5rem; }

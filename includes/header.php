@@ -88,6 +88,7 @@ $isActive = static function (string $href) use ($cur, $home): bool {
             <div class="gh-dropdown__head">Вы вошли как <b><?= e($user['login']) ?></b></div>
             <a href="<?= e(BASE_URL) ?>/profile.php">Мой профиль</a>
             <a href="<?= e(BASE_URL) ?>/settings.php">Настройки</a>
+            <?php if (is_teacher()): ?><a href="<?= e(BASE_URL) ?>/teacher/">Проверка решений</a><?php endif; ?>
             <?php if (is_admin()): ?><a href="<?= e(BASE_URL) ?>/admin/">Админка</a><?php endif; ?>
             <a href="<?= e($home) ?>">Мои задания</a>
             <button type="button" data-theme-toggle>Тема: <span data-theme-name><?= e($themes[$theme]) ?></span></button>

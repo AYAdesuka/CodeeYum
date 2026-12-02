@@ -5,8 +5,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/users.php';
 
-/** Админ ли текущий пользователь. Роль берём из БД каждый раз, а не из сессии: снятая роль действует сразу. */
-function is_admin(): bool
+/** Роль текущего пользователя: student | teacher | admin. Берём из БД каждый раз, а не из сессии: смена роли действует сразу. */
+function user_role(): string
 {
     static $cache = null;
     if ($cache !== null) {
@@ -14,14 +14,38 @@ function is_admin(): bool
     }
     $u = current_user();
     if (!$u) {
-        return $cache = false;
+        return $cache = 'guest';
     }
     try {
         $st = db()->prepare('SELECT role FROM users WHERE id = :id');
         $st->execute([':id' => $u['id']]);
-        return $cache = ($st->fetchColumn() === 'admin');
+        $r = $st->fetchColumn();
+        return $cache = in_array($r, ['teacher', 'admin'], true) ? $r : 'student';
     } catch (Throwable) {
-        return $cache = false;          // колонки role ещё нет — админов нет
+        return $cache = 'student';      // колонки role ещё нет — все ученики
+    }
+}
+
+function is_admin(): bool   { return user_role() === 'admin'; }
+
+/** Может проверять решения учеников: преподаватель или админ. */
+function is_teacher(): bool { return in_array(user_role(), ['teacher', 'admin'], true); }
+
+const ROLE_NAMES = ['student' => 'Ученик', 'teacher' => 'Преподаватель', 'admin' => 'Администратор', 'guest' => 'Гость'];
+
+/** Пускает только преподавателя (и админа): гостя отправляет на вход, остальным — 403. */
+function require_teacher(): void
+{
+    if (!is_logged_in()) {
+        redirect('/login.php');
+    }
+    if (!is_teacher()) {
+        http_response_code(403);
+        $title = 'Нет доступа';
+        require __DIR__ . '/header.php';
+        echo '<div class="lc-empty"><h1>Нет доступа</h1><p>Эта страница только для преподавателей.</p><p><a href="' . e(BASE_URL) . '/">← К заданиям</a></p></div>';
+        require __DIR__ . '/footer.php';
+        exit;
     }
 }
 
